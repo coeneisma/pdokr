@@ -10,7 +10,7 @@ package automates and can drop down to raw requests when you need to.
 
 library(httr2)
 library(sf)
-#> Linking to GEOS 3.12.1, GDAL 3.8.4, PROJ 9.4.0; sf_use_s2() is TRUE
+#> Linking to GEOS 3.14.1, GDAL 3.12.2, PROJ 9.7.1; sf_use_s2() is TRUE
 ```
 
 ## The dataset index
@@ -24,7 +24,7 @@ index <- request("https://api.pdok.nl/index.json") |>
   resp_body_json()
 
 length(index$apis)
-#> [1] 123
+#> [1] 136
 index$apis[[1]]$links[[1]]$href
 #> [1] "https://api.pdok.nl/kadaster/3d-basisvoorziening/ogc/v1"
 ```
@@ -156,9 +156,13 @@ What we read by hand is an ordinary `sf` object, ready to map:
 ``` r
 
 library(tmap)
+#> Registered S3 method overwritten by 'stars':
+#>   method                  from
+#>   st_interpolate_aw.stars sf
 tmap_mode("plot")
 #> ℹ tmap modes "plot" - "view"
 #> ℹ toggle with `tmap::ttm()`
+#> This message is displayed once per session.
 
 tm_shape(provinces) +
   tm_polygons(fill = "grey95", col = "grey40") +
@@ -176,6 +180,11 @@ handling, and the GeoJSON-to-`sf` conversion, behind a handful of
 - [Getting
   started](https://coeneisma.github.io/pdokr/articles/getting-started.md)
   — the same tasks with the `pdok_*()` functions.
+- [Filtering data by
+  attribute](https://coeneisma.github.io/pdokr/articles/filtering-by-attribute.md)
+  — the `filter` parameter of the same endpoints, and the CQL2 text
+  [`pdok_where()`](https://coeneisma.github.io/pdokr/reference/pdok_where.md)
+  writes for you.
 - [Coordinate reference
   systems](https://coeneisma.github.io/pdokr/articles/coordinate-reference-systems.md)
   — more on CRS84, RD New and axis order.

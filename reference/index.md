@@ -19,6 +19,8 @@ Read a layer as an sf object.
 
 - [`pdok_read()`](https://coeneisma.github.io/pdokr/reference/pdok_read.md)
   : Read a PDOK layer as an sf object
+- [`pdok_read_href()`](https://coeneisma.github.io/pdokr/reference/pdok_read_href.md)
+  : Read the features that a layer links to
 
 ## Spatial filtering
 
@@ -26,6 +28,18 @@ Filter a layer by any polygon area.
 
 - [`pdok_filter_by()`](https://coeneisma.github.io/pdokr/reference/pdok_filter_by.md)
   : Spatially filter an sf layer by any polygon
+
+## Server-side filtering
+
+Filter on attribute values on the server, so only matching features are
+downloaded.
+
+- [`pdok_where()`](https://coeneisma.github.io/pdokr/reference/pdok_where.md)
+  [`as.character(`*`<pdok_where>`*`)`](https://coeneisma.github.io/pdokr/reference/pdok_where.md)
+  [`print(`*`<pdok_where>`*`)`](https://coeneisma.github.io/pdokr/reference/pdok_where.md)
+  : Build a server-side attribute filter from R syntax
+- [`pdok_list_queryables()`](https://coeneisma.github.io/pdokr/reference/pdok_list_queryables.md)
+  : List the fields a server-side filter can use
 
 ## Geocoding
 

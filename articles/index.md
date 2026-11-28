@@ -9,6 +9,8 @@
 
 - [Filtering data by
   area](https://coeneisma.github.io/pdokr/articles/filtering-by-area.md):
+- [Filtering data by
+  attribute](https://coeneisma.github.io/pdokr/articles/filtering-by-attribute.md):
 - [Geocoding: from names to
   locations](https://coeneisma.github.io/pdokr/articles/geocoding.md):
 - [PDOK

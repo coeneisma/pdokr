@@ -8,6 +8,7 @@
 <url><loc>https://coeneisma.github.io/pdokr/articles/coordinate-reference-systems.html</loc></url>
 <url><loc>https://coeneisma.github.io/pdokr/articles/duo-schools.html</loc></url>
 <url><loc>https://coeneisma.github.io/pdokr/articles/filtering-by-area.html</loc></url>
+<url><loc>https://coeneisma.github.io/pdokr/articles/filtering-by-attribute.html</loc></url>
 <url><loc>https://coeneisma.github.io/pdokr/articles/geocoding.html</loc></url>
 <url><loc>https://coeneisma.github.io/pdokr/articles/getting-started.html</loc></url>
 <url><loc>https://coeneisma.github.io/pdokr/articles/index.html</loc></url>
@@ -21,10 +22,13 @@
 <url><loc>https://coeneisma.github.io/pdokr/reference/pdok_geocode.html</loc></url>
 <url><loc>https://coeneisma.github.io/pdokr/reference/pdok_list_datasets.html</loc></url>
 <url><loc>https://coeneisma.github.io/pdokr/reference/pdok_list_layers.html</loc></url>
+<url><loc>https://coeneisma.github.io/pdokr/reference/pdok_list_queryables.html</loc></url>
 <url><loc>https://coeneisma.github.io/pdokr/reference/pdok_read.html</loc></url>
+<url><loc>https://coeneisma.github.io/pdokr/reference/pdok_read_href.html</loc></url>
 <url><loc>https://coeneisma.github.io/pdokr/reference/pdok_reverse_geocode.html</loc></url>
 <url><loc>https://coeneisma.github.io/pdokr/reference/pdok_search_datasets.html</loc></url>
 <url><loc>https://coeneisma.github.io/pdokr/reference/pdok_search_layers.html</loc></url>
+<url><loc>https://coeneisma.github.io/pdokr/reference/pdok_where.html</loc></url>
 <url><loc>https://coeneisma.github.io/pdokr/reference/pdokr-package.html</loc></url>
 </urlset>
 

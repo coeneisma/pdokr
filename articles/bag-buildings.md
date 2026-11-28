@@ -11,6 +11,9 @@ neighborhood, colored by construction year.
 
 library(pdokr)
 library(tmap)
+#> Registered S3 method overwritten by 'stars':
+#>   method                  from
+#>   st_interpolate_aw.stars sf
 library(dplyr)
 #> 
 #> Attaching package: 'dplyr'
@@ -51,9 +54,6 @@ pre-filters at the server and clips to the exact shape.
 ``` r
 
 buildings <- pdok_read("kadaster/bag", "pand", filter_by = stadsdriehoek)
-#> ⠙ Downloading PDOK features: 363 fetched
-#> ⠹ Downloading PDOK features: 808 fetched
-#> ⠹ Downloading PDOK features: 1022 fetched
 nrow(buildings)
 #> [1] 1022
 ```
@@ -122,6 +122,10 @@ tm_basemap(pdok_basemap("grijs")) +
 - [Filtering data by
   area](https://coeneisma.github.io/pdokr/articles/filtering-by-area.md)
   — the load-then-filter workflow used here.
+- [Filtering data by
+  attribute](https://coeneisma.github.io/pdokr/articles/filtering-by-attribute.md)
+  — have the server select buildings on `bouwjaar`, `status` or
+  `gebruiksdoel` before download.
 - [Combining with external
   data](https://coeneisma.github.io/pdokr/articles/duo-schools.md) —
   join `pdokr` with another open API.

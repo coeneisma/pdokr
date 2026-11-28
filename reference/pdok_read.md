@@ -13,6 +13,7 @@ pdok_read(
   filter_by = NULL,
   predicate = "intersects",
   datetime = NULL,
+  filter = NULL,
   crs = NULL,
   max_features = NULL
 )
@@ -44,9 +45,13 @@ pdok_read(
   filtered exactly with
   [`pdok_filter_by()`](https://coeneisma.github.io/pdokr/reference/pdok_filter_by.md).
   This is the one-call form of the load-then-filter workflow. It is
-  usually a polygon (e.g. a municipality), but a point works too:
-  filtering an area layer by a point returns the feature that contains
-  it (for example the municipality an address falls in).
+  usually a polygon (e.g. a municipality), but points work too:
+  filtering an area layer by points returns the features that contain
+  them (for example the municipality or building each address falls in).
+  A small set of points (up to 200, within roughly 20 km of each other)
+  is also sent to the server as a spatial CQL2 filter, so only the
+  features touching those points are downloaded rather than everything
+  in their bounding box.
 
 - predicate:
 
@@ -62,6 +67,19 @@ pdok_read(
   Optional temporal filter: a single year (e.g. `2026`, mapped to a
   mid-year instant), an OGC datetime string, or an interval such as
   `"2020-01-01/2025-12-31"`.
+
+- filter:
+
+  Optional server-side attribute filter: a
+  [`pdok_where()`](https://coeneisma.github.io/pdokr/reference/pdok_where.md)
+  expression (R syntax, translated for you), or a single
+  [CQL2](https://www.ogc.org/standards/cql2/) text string passed to the
+  service unchanged, e.g. `"postcode = '3811MZ'"`. Every PDOK dataset
+  with OGC API Features supports CQL2, but each layer only allows
+  filtering on a selected set of fields: see
+  [`pdok_list_queryables()`](https://coeneisma.github.io/pdokr/reference/pdok_list_queryables.md).
+  A filter on any other field is rejected by the server with a clear
+  error, never silently ignored.
 
 - crs:
 
@@ -90,7 +108,9 @@ with
 ## See also
 
 [`pdok_list_layers()`](https://coeneisma.github.io/pdokr/reference/pdok_list_layers.md)
-to find layer ids.
+to find layer ids,
+[`pdok_list_queryables()`](https://coeneisma.github.io/pdokr/reference/pdok_list_queryables.md)
+for the fields a `filter` expression can use.
 
 ## Examples
 
@@ -98,7 +118,6 @@ to find layer ids.
 # \donttest{
 # A whole layer: the Dutch national parks
 parks <- pdok_read("rvo/nationale-parken-geharmoniseerd", "protectedsite")
-#> ⠙ Downloading PDOK features: 22 fetched
 
 # Municipalities for 2024, in RD New (EPSG:28992)
 pdok_read(

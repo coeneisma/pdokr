@@ -3,8 +3,8 @@
 `pdokr` helps you work with open geographic data from
 [PDOK](https://www.pdok.nl/), the national geodata platform of the
 Netherlands. A typical session has three steps: find a dataset and its
-layers, load a layer as an [`sf`](https://r-spatial.github.io/sf/)
-object, and take it from there.
+layers, load a layer (or the part of it you need) as an
+[`sf`](https://r-spatial.github.io/sf/) object, and take it from there.
 
 ``` r
 
@@ -100,6 +100,35 @@ gemeenten
 #> #   geometry <MULTIPOLYGON [°]>
 ```
 
+## Load only what you need
+
+Many layers are far too large to download whole: the BAG alone holds
+millions of addresses.
+[`pdok_read()`](https://coeneisma.github.io/pdokr/reference/pdok_read.md)
+therefore has two arguments that make the PDOK server do the selecting,
+so only the matching features are transferred. `filter_by` restricts a
+layer to an area, and `filter` restricts it to the features with certain
+attribute values, written as an R expression inside
+[`pdok_where()`](https://coeneisma.github.io/pdokr/reference/pdok_where.md).
+Here we fetch the neighborhoods of one municipality by name, instead of
+every neighborhood in the country:
+
+``` r
+
+buurten <- pdok_read(
+  "cbs/wijken-en-buurten-2025", "buurten",
+  filter = pdok_where(gemeentenaam == "Delft")
+)
+nrow(buurten)
+#> [1] 91
+```
+
+Not every field can be filtered on: PDOK publishes a set of filterable
+fields per layer, and
+[`pdok_list_queryables()`](https://coeneisma.github.io/pdokr/reference/pdok_list_queryables.md)
+lists them. The two filtering articles linked below cover both arguments
+in depth.
+
 ## Make a map
 
 The result is a plain `sf` object, so any mapping package works. We use
@@ -108,13 +137,17 @@ The result is a plain `sf` object, so any mapping package works. We use
 ``` r
 
 library(tmap)
+#> Registered S3 method overwritten by 'stars':
+#>   method                  from
+#>   st_interpolate_aw.stars sf
 tmap_mode("plot")
 #> ℹ tmap modes "plot" - "view"
 #> ℹ toggle with `tmap::ttm()`
+#> This message is displayed once per session.
 
 tm_shape(gemeenten) +
   tm_polygons(fill = "grey95", col = "grey40", lwd = 0.4) +
-  tm_title("Dutch municipalities, 2024")
+  tm_title("Dutch municipalities, 2025")
 ```
 
 ![](getting-started_files/figure-html/map-static-1.png)
@@ -141,6 +174,11 @@ tm_basemap(pdok_basemap("grijs")) +
   — filter a layer to a municipality, province, or any polygon,
   including the address-to-area workflow with
   [`pdok_geocode()`](https://coeneisma.github.io/pdokr/reference/pdok_geocode.md).
+- [Filtering data by
+  attribute](https://coeneisma.github.io/pdokr/articles/filtering-by-attribute.md)
+  — let the server select on field values with
+  [`pdok_where()`](https://coeneisma.github.io/pdokr/reference/pdok_where.md),
+  so only matching features are downloaded.
 - [Coordinate reference
   systems](https://coeneisma.github.io/pdokr/articles/coordinate-reference-systems.md)
   — how `pdokr` handles RD New and lon/lat.

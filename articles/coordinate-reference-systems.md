@@ -9,6 +9,9 @@ handles them.
 
 library(pdokr)
 library(tmap)
+#> Registered S3 method overwritten by 'stars':
+#>   method                  from
+#>   st_interpolate_aw.stars sf
 ```
 
 ## The CRSs you will meet

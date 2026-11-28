@@ -80,7 +80,7 @@ pdok_geocode("Park Arenberg 88, De Bilt")
 #> # A tibble: 1 × 38
 #>   query weergavenaam type  score gemeentenaam woonplaatsnaam provincienaam bron 
 #>   <chr> <chr>        <chr> <dbl> <chr>        <chr>          <chr>         <chr>
-#> 1 Park… Park Arenbe… adres  24.8 De Bilt      De Bilt        Utrecht       BAG  
+#> 1 Park… Park Arenbe… adres  24.7 De Bilt      De Bilt        Utrecht       BAG  
 #> # ℹ 30 more variables: woonplaatscode <chr>, wijkcode <chr>, huis_nlt <chr>,
 #> #   openbareruimtetype <chr>, buurtnaam <chr>, gemeentecode <chr>,
 #> #   rdf_seealso <chr>, suggest <chr>, adrestype <chr>,
@@ -114,8 +114,8 @@ pdok_geocode(c("Domplein 1, Utrecht", "Coolsingel 40, Rotterdam"))
 #> # A tibble: 2 × 39
 #>   query weergavenaam type  score gemeentenaam woonplaatsnaam provincienaam bron 
 #>   <chr> <chr>        <chr> <dbl> <chr>        <chr>          <chr>         <chr>
-#> 1 Domp… Domplein, U… weg    15.4 Utrecht      Utrecht        Utrecht       BAG/…
-#> 2 Cool… Coolsingel … adres  14.8 Rotterdam    Rotterdam      Zuid-Holland  BAG  
+#> 1 Domp… Domplein, U… weg    15.5 Utrecht      Utrecht        Utrecht       BAG/…
+#> 2 Cool… Coolsingel … adres  14.9 Rotterdam    Rotterdam      Zuid-Holland  BAG  
 #> # ℹ 31 more variables: woonplaatscode <chr>, nwb_id <chr>,
 #> #   openbareruimtetype <chr>, gemeentecode <chr>, rdf_seealso <chr>,
 #> #   suggest <chr>, straatnaam_verkort <chr>, id <chr>, identificatie <chr>,

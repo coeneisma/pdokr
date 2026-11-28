@@ -12,6 +12,9 @@ population density across the neighborhoods of Amsterdam.
 
 library(pdokr)
 library(tmap)
+#> Registered S3 method overwritten by 'stars':
+#>   method                  from
+#>   st_interpolate_aw.stars sf
 library(dplyr)
 #> 
 #> Attaching package: 'dplyr'
@@ -32,14 +35,12 @@ layer, then read the `buurten` (neighborhoods) inside it.
 ``` r
 
 gemeenten <- pdok_read("cbs/wijken-en-buurten-2025", "gemeenten")
-#> ⠙ Downloading PDOK features: 424 fetched
 amsterdam <- filter(gemeenten, gemeentenaam == "Amsterdam")
 
 buurten <- pdok_read(
   "cbs/wijken-en-buurten-2025", "buurten",
   filter_by = amsterdam, predicate = "within"
 )
-#> ⠙ Downloading PDOK features: 519 fetched
 nrow(buurten)
 #> [1] 519
 ```
@@ -127,6 +128,11 @@ boundaries).
 - [Filtering data by
   area](https://coeneisma.github.io/pdokr/articles/filtering-by-area.md)
   — the load-then-filter workflow.
+- [Filtering data by
+  attribute](https://coeneisma.github.io/pdokr/articles/filtering-by-attribute.md)
+  — select one municipality’s neighborhoods by name with
+  [`pdok_where()`](https://coeneisma.github.io/pdokr/reference/pdok_where.md)
+  instead of by polygon.
 - [Coordinate reference
   systems](https://coeneisma.github.io/pdokr/articles/coordinate-reference-systems.md)
   — working in RD New (EPSG:28992), the Dutch national grid.

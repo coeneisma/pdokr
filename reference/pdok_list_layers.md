@@ -5,7 +5,7 @@ Lists the layers (OGC API Features collections) offered by a dataset.
 ## Usage
 
 ``` r
-pdok_list_layers(dataset)
+pdok_list_layers(dataset, queryables = FALSE)
 ```
 
 ## Arguments
@@ -15,6 +15,14 @@ pdok_list_layers(dataset)
   A dataset id from
   [`pdok_list_datasets()`](https://coeneisma.github.io/pdokr/reference/pdok_list_datasets.md)
   (e.g. `"cbs/gebiedsindelingen"`), or a raw OGC API base URL.
+
+- queryables:
+
+  If `TRUE`, also retrieve the fields each layer allows a server-side
+  `filter` on (see
+  [`pdok_list_queryables()`](https://coeneisma.github.io/pdokr/reference/pdok_list_queryables.md)),
+  added as a list-column `queryables`. This costs one extra request per
+  layer, so it is off by default.
 
 ## Value
 
@@ -27,14 +35,18 @@ input so each row works directly with
 is `NA` when the layer is ongoing), `crs` (a list-column of available
 EPSG codes), `storage_crs` (the EPSG code the data is stored in), and
 `bbox` (a list-column of named numeric extents
-`c(xmin, ymin, xmax, ymax)` in CRS84).
+`c(xmin, ymin, xmax, ymax)` in CRS84). With `queryables = TRUE`, a
+list-column `queryables` (a character vector of filterable field names
+per layer) follows `description`.
 
 ## See also
 
 [`pdok_search_layers()`](https://coeneisma.github.io/pdokr/reference/pdok_search_layers.md)
 to filter this list,
 [`pdok_list_datasets()`](https://coeneisma.github.io/pdokr/reference/pdok_list_datasets.md)
-for the datasets.
+for the datasets,
+[`pdok_list_queryables()`](https://coeneisma.github.io/pdokr/reference/pdok_list_queryables.md)
+for the queryables of one layer with their types.
 
 ## Examples
 
@@ -54,6 +66,24 @@ pdok_list_layers("cbs/gebiedsindelingen")
 #>  8 cbs/ge… coro… Coro… De COROP-g… 2016-01-01 NA       <int>        28992 <dbl> 
 #>  9 cbs/ge… coro… Coro… coropgebie… 2016-01-01 NA       <int>        28992 <dbl> 
 #> 10 cbs/ge… coro… Coro… De COROP-p… 2016-01-01 NA       <int>        28992 <dbl> 
+#> # ℹ 53 more rows
+
+# Which fields can each layer be filtered on?
+layers <- pdok_list_layers("cbs/gebiedsindelingen", queryables = TRUE)
+layers[, c("layer", "queryables")]
+#> # A tibble: 63 × 2
+#>    layer                                 queryables
+#>    <chr>                                 <list>    
+#>  1 arbeidsmarktregio_gegeneraliseerd     <chr [2]> 
+#>  2 arbeidsmarktregio_labelpoint          <chr [2]> 
+#>  3 arrondissementsgebied_gegeneraliseerd <chr [2]> 
+#>  4 arrondissementsgebied_labelpoint      <chr [2]> 
+#>  5 buurt_gegeneraliseerd                 <chr [2]> 
+#>  6 buurt_labelpoint                      <chr [2]> 
+#>  7 buurt_niet_gegeneraliseerd            <chr [2]> 
+#>  8 coropgebied_gegeneraliseerd           <chr [2]> 
+#>  9 coropgebied_labelpoint                <chr [2]> 
+#> 10 coropplusgebied_gegeneraliseerd       <chr [2]> 
 #> # ℹ 53 more rows
 # }
 ```

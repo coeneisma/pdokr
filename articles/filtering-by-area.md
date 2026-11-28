@@ -12,6 +12,9 @@ makes it a one-liner.
 
 library(pdokr)
 library(tmap)
+#> Registered S3 method overwritten by 'stars':
+#>   method                  from
+#>   st_interpolate_aw.stars sf
 library(dplyr)
 #> 
 #> Attaching package: 'dplyr'
@@ -151,12 +154,24 @@ pdok_read(
 #> [1] "Leeuwarden"
 ```
 
+Behind the scenes this is cheap: for a small set of points
+[`pdok_read()`](https://coeneisma.github.io/pdokr/reference/pdok_read.md)
+asks the server for only the features that touch those points, so it
+does not download every municipality in the bounding box first. The same
+works for several addresses at once, as long as they lie within roughly
+20 km of each other.
+
 The same idea scales up: geocode a place as a polygon (for example
 `pdok_geocode("Fryslân", type = "provincie")`) and use it directly as
 `filter_by`.
 
 ## Where to next
 
+- [Filtering data by
+  attribute](https://coeneisma.github.io/pdokr/articles/filtering-by-attribute.md)
+  — the other half: select on field values on the server with
+  [`pdok_where()`](https://coeneisma.github.io/pdokr/reference/pdok_where.md),
+  alone or combined with an area.
 - [Geocoding](https://coeneisma.github.io/pdokr/articles/geocoding.md) —
   turn a place name into the boundary you filter by.
 - [Mapping buildings by construction

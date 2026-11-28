@@ -101,7 +101,6 @@ utrecht <- pdok_read(
 )
 utrecht <- utrecht[utrecht$statnaam == "Utrecht", ]
 parks <- pdok_read("rvo/nationale-parken-geharmoniseerd", "protectedsite")
-#> ⠙ Downloading PDOK features: 22 fetched
 pdok_filter_by(parks, utrecht)
 #> Simple feature collection with 1 feature and 14 fields
 #> Geometry type: MULTIPOLYGON
